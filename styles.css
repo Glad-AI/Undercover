@@ -335,8 +335,10 @@ section { padding: 6rem 0; }
   transform: translate(-50%, -50%);
   /* Deliberately larger than the viewport so the falloff never shows an
      edge against flat surfaces in the footage. */
-  width: 250%;
-  height: 340%;
+  /* never narrower than the screen: on wide monitors 250% of the copy column
+     stopped ~50px short of each side and showed as a hard vertical edge */
+  width: max(250%, 150vw);
+  height: max(340%, 190vh);
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(ellipse at center,
