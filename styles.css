@@ -157,17 +157,19 @@ section { padding: 6rem 0; }
   gap: 1.5rem;
 }
 
+/* Two tightly cropped artworks (white over the hero, brand colour once the bar
+   turns white) cross-fade; no colour filters, so the lettering stays sharp. */
+.nav-logo { position: relative; display: block; flex: none; }
 .nav-logo img {
-  height: 110px;
+  display: block;
+  height: 84px;
   width: auto;
-  filter: brightness(0) invert(1);
-  transition: opacity var(--transition), filter var(--transition);
+  transition: opacity var(--transition);
   background: transparent;
 }
-
-.nav.scrolled .nav-logo img {
-  filter: none;
-}
+.nav-logo .nav-logo-dark { position: absolute; top: 0; left: 0; opacity: 0; }
+.nav.scrolled .nav-logo .nav-logo-light { opacity: 0; }
+.nav.scrolled .nav-logo .nav-logo-dark { opacity: 1; }
 
 .nav-links {
   display: flex;
@@ -219,7 +221,7 @@ section { padding: 6rem 0; }
 
 /* Mobile nav */
 @media (max-width: 768px) {
-  .nav-logo img { height: 76px; }
+  .nav-logo img { height: 60px; }
   .nav-links {
     display: none;
     position: absolute;
@@ -1167,7 +1169,7 @@ section { padding: 6rem 0; }
 }
 
 .footer-brand img {
-  width: 206px;
+  width: 168px;
   height: auto;
   /* the artwork carries its own clear space on every side */
   margin: -8px 0 0.5rem -8px;
