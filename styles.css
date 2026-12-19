@@ -1167,9 +1167,10 @@ section { padding: 6rem 0; }
 }
 
 .footer-brand img {
-  width: 190px;
+  width: 206px;
   height: auto;
-  margin-bottom: 1rem;
+  /* the artwork carries its own clear space on every side */
+  margin: -8px 0 0.5rem -8px;
   /* true white artwork: a brightness filter made the lettering look swollen */
   background: transparent;
 }
