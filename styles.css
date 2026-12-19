@@ -1167,10 +1167,10 @@ section { padding: 6rem 0; }
 }
 
 .footer-brand img {
-  width: 170px;
+  width: 190px;
   height: auto;
   margin-bottom: 1rem;
-  filter: brightness(10);
+  /* true white artwork: a brightness filter made the lettering look swollen */
   background: transparent;
 }
 .footer-brand p {
