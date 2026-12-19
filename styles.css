@@ -335,8 +335,10 @@ section { padding: 6rem 0; }
   transform: translate(-50%, -50%);
   /* Deliberately larger than the viewport so the falloff never shows an
      edge against flat surfaces in the footage. */
-  width: 250%;
-  height: 340%;
+  /* never narrower than the screen: on wide monitors 250% of the copy column
+     stopped ~50px short of each side and showed as a hard vertical edge */
+  width: max(250%, 150vw);
+  height: max(340%, 190vh);
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(ellipse at center,
@@ -1146,7 +1148,8 @@ section { padding: 6rem 0; }
 .footer {
   background: var(--navy);
   color: rgba(255,255,255,0.65);
-  padding: 3rem 0 2rem;
+  /* Bottom space keeps the last line clear of the floating WhatsApp button */
+  padding: 3rem 0 6rem;
 }
 
 .footer-inner {
@@ -1164,8 +1167,9 @@ section { padding: 6rem 0; }
 }
 
 .footer-brand img {
-  height: 40px;
-  margin-bottom: 0.75rem;
+  width: 170px;
+  height: auto;
+  margin-bottom: 1rem;
   filter: brightness(10);
   background: transparent;
 }
@@ -1209,7 +1213,16 @@ section { padding: 6rem 0; }
   color: rgba(255,255,255,0.45);
 }
 
-.footer-bottom a { color: rgba(255,255,255,0.5); transition: color var(--transition); }
+.footer-bottom a {
+  display: inline-block;
+  /* Larger tap area without making the row taller */
+  padding: 0.75rem 0;
+  margin: -0.75rem 0;
+  color: rgba(255,255,255,0.8);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color var(--transition);
+}
 .footer-bottom a:hover { color: var(--white); }
 
 /* ============================================
