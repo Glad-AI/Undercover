@@ -1226,7 +1226,7 @@ section { padding: 6rem 0; }
   text-decoration: none;
   transition: color var(--transition);
 }
-.footer-bottom a:hover { color: var(--white); }
+.footer-bottom a:hover { color: var(--teal-light); }
 
 /* ============================================
    FLOATING WHATSAPP
