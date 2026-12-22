@@ -147,7 +147,7 @@ if (compare) {
     const r = frame.getBoundingClientRect();
     setPos((e.clientX - r.left) / r.width * 100);
   };
-  let dragging = false;
+  let dragging = false, sideways = false, startX = 0, startY = 0;
   frame.addEventListener('pointerdown', e => {
     if (e.button) return;
     stopSweep();
@@ -155,9 +155,17 @@ if (compare) {
     frame.setPointerCapture(e.pointerId);
     // On touch, wait for a sideways move or a tap so scrolling past
     // the photo does not make the handle jump.
-    if (e.pointerType === 'mouse') follow(e);
+    sideways = e.pointerType === 'mouse';
+    startX = e.clientX;
+    startY = e.clientY;
+    if (sideways) follow(e);
   });
-  frame.addEventListener('pointermove', e => { if (dragging) follow(e); });
+  frame.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = Math.abs(e.clientX - startX);
+    if (!sideways && dx > 4 && dx > Math.abs(e.clientY - startY)) sideways = true;
+    if (sideways) follow(e);
+  });
   frame.addEventListener('pointerup', e => { if (dragging) follow(e); dragging = false; });
   frame.addEventListener('pointercancel', () => { dragging = false; });
 
