@@ -445,6 +445,12 @@
       </div>
 
       <div class="gallery-grid fade-in">
+        <div class="gallery-item gallery-item-wide" data-src="images/gallery-new-8.jpg">
+          <img src="images/gallery-new-8.jpg" alt="White aluminum AC cover on a Curacao patio with a terracotta roof and navy garden chairs" loading="lazy" />
+        </div>
+        <div class="gallery-item" data-src="images/gallery-new-9.jpg">
+          <img src="images/gallery-new-9.jpg" alt="Aluminum AC cover on a grey Curacao home beside a garden bench and white bougainvillea" loading="lazy" style="object-position: center 62%" />
+        </div>
         <div class="gallery-item" data-src="images/gallery-1.jpg">
           <img src="images/gallery-1.jpg" alt="Multiple UnderCovers aluminum AC covers installed beside a pool terrace in Curacao" loading="lazy" style="object-position: center 70%" />
         </div>
@@ -492,9 +498,55 @@
     <div class="container">
       <div class="section-header fade-in">
         <span class="section-label">Before &amp; After</span>
-        <h2>Before &amp; After</h2>
-        <p>See the difference UnderCovers makes.</p>
+        <h2>See the Difference</h2>
+        <p>Drag the handle to compare each AC unit with and without its cover.</p>
       </div>
+
+      <div class="compare fade-in" id="compare">
+        <div class="compare-stage" style="--photo: url('images/compare/side-path-after.jpg')">
+          <div class="compare-frame" id="compareFrame" style="--w: 692; --h: 748">
+            <img class="compare-after" src="images/compare/side-path-after.jpg" alt="After: two AC units along the side path of a Curacao home, fitted with UnderCovers aluminum covers" width="692" height="748" loading="lazy" draggable="false" />
+            <img class="compare-before" src="images/compare/side-path-before.jpg" alt="Before: two AC units along the side path of a Curacao home, uncovered" width="692" height="748" loading="lazy" draggable="false" />
+            <span class="compare-tag compare-tag-before" aria-hidden="true">Before</span>
+            <span class="compare-tag compare-tag-after" aria-hidden="true">After</span>
+            <div class="compare-handle" id="compareHandle" role="slider" tabindex="0" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% before">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-bar">
+          <p class="compare-caption" id="compareCaption" aria-live="polite">Side path, two units</p>
+          <div class="compare-nav">
+            <button type="button" id="comparePrev" aria-label="Previous project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <span id="compareCount">1 / 6</span>
+            <button type="button" id="compareNext" aria-label="Next project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+
+        <div class="compare-thumbs" role="group" aria-label="Choose a project">
+          <button type="button" class="compare-thumb" data-name="side-path" data-caption="Side path, two units" data-scene="two AC units along the side path of a Curacao home" data-w="692" data-h="748" aria-label="Show side path, two units" aria-pressed="true">
+            <img src="images/compare/side-path-after.jpg" alt="" width="692" height="748" loading="lazy" />
+          </button>
+          <button type="button" class="compare-thumb" data-name="two-units" data-caption="Two units, one wall" data-scene="two AC units side by side on a cream wall" data-w="1112" data-h="640" aria-label="Show two units, one wall" aria-pressed="false">
+            <img src="images/compare/two-units-after.jpg" alt="" width="1112" height="640" loading="lazy" />
+          </button>
+          <button type="button" class="compare-thumb" data-name="beige-wall" data-caption="Beige garden wall" data-scene="an AC unit on a beige wall beside ornamental grass" data-w="688" data-h="917" aria-label="Show beige garden wall" aria-pressed="false">
+            <img src="images/compare/beige-wall-after.jpg" alt="" width="688" height="917" loading="lazy" />
+          </button>
+          <button type="button" class="compare-thumb" data-name="blue-house" data-caption="Blue house" data-scene="an AC unit under the eaves of a blue Curacao house" data-w="592" data-h="932" aria-label="Show blue house" aria-pressed="false">
+            <img src="images/compare/blue-house-after.jpg" alt="" width="592" height="932" loading="lazy" style="object-position: center 20%" />
+          </button>
+          <button type="button" class="compare-thumb" data-name="play-area" data-caption="Play area" data-scene="two AC units above a football goal in a backyard" data-w="938" data-h="606" aria-label="Show play area" aria-pressed="false">
+            <img src="images/compare/play-area-after.jpg" alt="" width="938" height="606" loading="lazy" />
+          </button>
+          <button type="button" class="compare-thumb" data-name="garden" data-caption="Flower bed" data-scene="an AC unit above a flower bed with red ixora" data-w="456" data-h="626" aria-label="Show flower bed" aria-pressed="false">
+            <img src="images/compare/garden-after.jpg" alt="" width="456" height="626" loading="lazy" style="object-position: center 36%" />
+          </button>
+        </div>
+      </div>
+
+      <h3 class="beforeafter-more fade-in">More transformations</h3>
 
       <div class="beforeafter-grid fade-in">
         <div class="beforeafter-item">

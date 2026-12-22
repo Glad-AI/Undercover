@@ -524,6 +524,149 @@ section { padding: 6rem 0; }
    ============================================ */
 .beforeafter { background: var(--white); }
 
+/* Interactive comparison: the before photo sits on top of the after photo
+   and is clipped at --pos, which script.js moves with the handle. */
+.compare { max-width: 1000px; margin: 0 auto; }
+
+.compare-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--navy);
+  box-shadow: var(--shadow-lg);
+}
+/* Blurred copy of the photo fills the space beside portrait shots */
+.compare-stage::before {
+  content: '';
+  position: absolute;
+  inset: -40px;
+  background: var(--photo) center / cover;
+  filter: blur(26px) brightness(0.6);
+}
+
+.compare-frame {
+  --pos: 50%;
+  position: relative;
+  height: 560px;
+  max-width: 100%;
+  aspect-ratio: var(--w) / var(--h);
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: pan-y;          /* sideways drags compare, vertical ones scroll */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.compare-frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.compare-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+
+.compare-tag {
+  position: absolute;
+  top: 1rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--white);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.compare-tag-before { left: 1rem; background: var(--gray-800); }
+.compare-tag-after  { right: 1rem; background: #14795a; }
+.compare-frame.at-start .compare-tag-before,
+.compare-frame.at-end .compare-tag-after { opacity: 0; }
+
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 48px;
+  margin-left: -24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  outline: none;
+}
+.compare-handle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--white);
+}
+.compare-handle svg {
+  position: relative;
+  box-sizing: content-box;
+  padding: 13px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease;
+}
+.compare-frame:hover .compare-handle svg { transform: scale(1.06); }
+.compare-handle:focus-visible svg { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+.compare-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.compare-caption { font-weight: 600; color: var(--navy); }
+.compare-nav { display: flex; align-items: center; gap: 0.75rem; }
+.compare-nav span {
+  min-width: 3em;
+  text-align: center;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--gray-600);
+}
+.compare-nav button {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--gray-100);
+  color: var(--navy);
+  transition: background var(--transition);
+}
+.compare-nav button:hover { background: var(--gray-200); }
+
+.compare-thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+}
+.compare-thumb {
+  border-radius: 8px;
+  overflow: hidden;
+  opacity: 0.65;
+  transition: opacity var(--transition);
+}
+.compare-thumb img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.compare-thumb:hover { opacity: 1; }
+.compare-thumb[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 3px var(--teal); }
+.compare-thumb:focus-visible,
+.compare-nav button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+.beforeafter-more { text-align: center; margin: 4rem 0 1.5rem; }
+
 .beforeafter-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -915,6 +1058,18 @@ section { padding: 6rem 0; }
   background: rgba(13,59,110,0);
   transition: background 0.3s ease;
   pointer-events: none;
+}
+
+/* Double-width tile; its photo follows the row height set by its neighbour */
+@media (min-width: 1025px) {
+  .gallery-item-wide { grid-column: span 2; }
+  .gallery-item-wide img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: center 68%;
+  }
 }
 
 .gallery-item:hover img {
@@ -1311,6 +1466,17 @@ section { padding: 6rem 0; }
   /* Before/After */
   .ba-grid { grid-template-columns: 1fr; max-width: 420px; }
   .beforeafter-grid { grid-template-columns: 1fr; max-width: 480px; }
+  /* Photo height varies per project here, so the arrows sit above it and
+     stay put while someone taps through */
+  .compare { display: flex; flex-direction: column; }
+  .compare-bar { order: -1; margin-top: 0; }
+  .compare-stage { margin-bottom: 1rem; }
+  .compare-frame { width: 100%; height: auto; }
+  .compare-tag { top: 0.6rem; padding: 0.2rem 0.6rem; font-size: 0.7rem; }
+  .compare-tag-before { left: 0.6rem; }
+  .compare-tag-after { right: 0.6rem; }
+  .compare-thumbs { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+  .beforeafter-more { margin-top: 3rem; }
 
   /* Products */
   .products-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
