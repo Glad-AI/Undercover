@@ -119,6 +119,122 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeLightbox();
 });
 
+/* --- Before & after comparison --- */
+const compare = document.getElementById('compare');
+if (compare) {
+  const stage   = compare.querySelector('.compare-stage');
+  const frame   = document.getElementById('compareFrame');
+  const handle  = document.getElementById('compareHandle');
+  const before  = compare.querySelector('.compare-before');
+  const after   = compare.querySelector('.compare-after');
+  const caption = document.getElementById('compareCaption');
+  const count   = document.getElementById('compareCount');
+  const thumbs  = [...compare.querySelectorAll('.compare-thumb')];
+  let pos = 50, current = 0, wanted = 0, sweep = 0;
+
+  const setPos = value => {
+    pos = Math.min(100, Math.max(0, value));
+    frame.style.setProperty('--pos', pos + '%');
+    frame.classList.toggle('at-start', pos < 18);
+    frame.classList.toggle('at-end', pos > 82);
+    handle.setAttribute('aria-valuenow', Math.round(pos));
+    handle.setAttribute('aria-valuetext', Math.round(pos) + '% before');
+  };
+  const stopSweep = () => { cancelAnimationFrame(sweep); };
+
+  /* Dragging, or tapping anywhere on the photo */
+  const follow = e => {
+    const r = frame.getBoundingClientRect();
+    setPos((e.clientX - r.left) / r.width * 100);
+  };
+  let dragging = false, sideways = false, startX = 0, startY = 0;
+  frame.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    stopSweep();
+    dragging = true;
+    frame.setPointerCapture(e.pointerId);
+    // On touch, wait for a sideways move or a tap so scrolling past
+    // the photo does not make the handle jump.
+    sideways = e.pointerType === 'mouse';
+    startX = e.clientX;
+    startY = e.clientY;
+    if (sideways) follow(e);
+  });
+  frame.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = Math.abs(e.clientX - startX);
+    if (!sideways && dx > 4 && dx > Math.abs(e.clientY - startY)) sideways = true;
+    if (sideways) follow(e);
+  });
+  frame.addEventListener('pointerup', e => { if (dragging) follow(e); dragging = false; });
+  frame.addEventListener('pointercancel', () => { dragging = false; });
+
+  handle.addEventListener('keydown', e => {
+    const next = {
+      ArrowLeft: pos - 5, ArrowDown: pos - 5,
+      ArrowRight: pos + 5, ArrowUp: pos + 5,
+      PageDown: pos - 20, PageUp: pos + 20,
+      Home: 0, End: 100
+    }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    stopSweep();
+    setPos(next);
+  });
+
+  /* Switching project: swap only once both photos are ready, so a before
+     is never shown over the wrong after. */
+  const load = src => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = resolve;
+    img.onerror = reject;
+    img.src = src;
+  });
+  const show = i => {
+    wanted = (i + thumbs.length) % thumbs.length;
+    const target = wanted;
+    const d = thumbs[target].dataset;
+    const base = 'images/compare/' + d.name;
+    Promise.all([load(base + '-before.jpg'), load(base + '-after.jpg')]).then(() => {
+      if (target !== wanted) return;
+      stopSweep();
+      current = target;
+      before.src = base + '-before.jpg';
+      after.src = base + '-after.jpg';
+      before.alt = 'Before: ' + d.scene + ', uncovered';
+      after.alt = 'After: ' + d.scene + ', fitted with UnderCovers aluminum covers';
+      frame.style.setProperty('--w', d.w);
+      frame.style.setProperty('--h', d.h);
+      stage.style.setProperty('--photo', "url('" + base + "-after.jpg')");
+      caption.textContent = d.caption;
+      count.textContent = (current + 1) + ' / ' + thumbs.length;
+      thumbs.forEach((t, n) => t.setAttribute('aria-pressed', n === current));
+      setPos(50);
+    }).catch(() => { if (target === wanted) wanted = current; });
+  };
+  thumbs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+  document.getElementById('comparePrev').addEventListener('click', () => show(wanted - 1));
+  document.getElementById('compareNext').addEventListener('click', () => show(wanted + 1));
+
+  /* One short sweep the first time it is seen, to show that it moves */
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const hint = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      hint.disconnect();
+      if (dragging || pos !== 50) return;
+      let start;
+      const step = now => {
+        start = start || now;
+        const t = Math.min(1, (now - start) / 2200);
+        setPos(50 + Math.sin(t * Math.PI * 2) * 28 * (1 - t * 0.3));
+        if (t < 1) sweep = requestAnimationFrame(step); else setPos(50);
+      };
+      sweep = requestAnimationFrame(step);
+    }, { threshold: 0.6 });
+    hint.observe(frame);
+  }
+}
+
 /* --- Smooth scroll for anchor links (iOS Safari fallback) --- */
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', e => {
