@@ -2,6 +2,11 @@
    UnderCovers Curaçao — script.js
    ============================================ */
 
+/* --- Smooth scrolling (Lenis) ---
+   Smooths the mouse wheel and trackpad. Touch keeps the phone's own scrolling,
+   and visitors who ask for reduced motion get no smoothing. */
+const lenis = window.Lenis ? new Lenis({ autoRaf: true }) : null;
+
 /* --- Sticky nav --- */
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
@@ -76,6 +81,26 @@ const observer = new IntersectionObserver((entries) => {
 
 fadeEls.forEach(el => observer.observe(el));
 
+/* --- Why section photo: opens like louvres, then drifts with the scroll --- */
+const whyPhoto = document.getElementById('whyPhoto');
+if (whyPhoto) {
+  observer.observe(whyPhoto);
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const whyImg = whyPhoto.querySelector('img');
+    const drift = () => {
+      const r = whyPhoto.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      // -1 as it enters from below, 1 as it leaves at the top
+      const t = 1 - 2 * r.bottom / (window.innerHeight + r.height);
+      whyImg.style.setProperty('--drift', (t * r.height * 0.055).toFixed(1) + 'px');
+    };
+    window.addEventListener('scroll', drift, { passive: true });
+    window.addEventListener('resize', drift);
+    drift();
+  }
+}
+
 /* --- FAQ accordion --- */
 document.querySelectorAll('.faq-question').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -101,12 +126,14 @@ document.querySelectorAll('.gallery-item').forEach(item => {
     lightboxImg.alt = item.querySelector('img').alt;
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
+    if (lenis) lenis.stop();
   });
 });
 
 function closeLightbox() {
   lightbox.classList.remove('open');
   document.body.style.overflow = '';
+  if (lenis) lenis.start();
   // Small delay before clearing src so close animation isn't jarring
   setTimeout(() => { lightboxImg.src = ''; }, 300);
 }
@@ -235,7 +262,7 @@ if (compare) {
   }
 }
 
-/* --- Smooth scroll for anchor links (iOS Safari fallback) --- */
+/* --- Smooth scroll for anchor links --- */
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', e => {
     const target = document.querySelector(anchor.getAttribute('href'));
@@ -243,6 +270,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     e.preventDefault();
     const offset = nav.offsetHeight + 8;
     const top = target.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top, behavior: 'smooth' });
+    if (lenis) lenis.scrollTo(top, { duration: 1.2 });
+    else window.scrollTo({ top, behavior: 'smooth' });
   });
 });
