@@ -1542,6 +1542,11 @@ section { padding: 6rem 0; }
   }
 }
 
+/* Phones held sideways: keep the whole comparison photo on screen */
+@media (orientation: landscape) and (max-height: 600px) {
+  .compare-frame { width: auto; height: 68vh; }
+}
+
 /* ============================================
    RESPONSIVE — 480px (small phones)
    ============================================ */
