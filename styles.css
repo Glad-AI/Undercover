@@ -667,28 +667,24 @@ section { padding: 6rem 0; }
 
 .beforeafter-more { text-align: center; margin: 4rem 0 1.5rem; }
 
+/* Two photos per row, each as wide as its own shape needs, so both end up
+   the same height and nothing is cropped. --ratio is width / height. */
 .beforeafter-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.5rem;
   max-width: 960px;
   margin: 0 auto;
 }
 
 .beforeafter-item {
-  display: flex;
+  flex: var(--ratio) 1 calc(var(--ratio) * 30%);
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow);
 }
 
-.beforeafter-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  display: block;
-}
+.beforeafter-item img { width: 100%; }
 
 /* ============================================
    B2B & PROJECTEN
@@ -1465,7 +1461,8 @@ section { padding: 6rem 0; }
 
   /* Before/After */
   .ba-grid { grid-template-columns: 1fr; max-width: 420px; }
-  .beforeafter-grid { grid-template-columns: 1fr; max-width: 480px; }
+  .beforeafter-grid { max-width: 480px; }
+  .beforeafter-item { flex: 0 0 100%; }
   /* Photo height varies per project here, so the arrows sit above it and
      stay put while someone taps through */
   .compare { display: flex; flex-direction: column; }
