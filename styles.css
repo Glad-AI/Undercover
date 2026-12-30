@@ -1405,6 +1405,96 @@ section { padding: 6rem 0; }
 .footer-bottom a:hover { color: var(--teal-light); }
 
 /* ============================================
+   ALGEMENE VOORWAARDEN (terms pages and the notes that link to them)
+   ============================================ */
+.terms-note {
+  margin-top: 1.75rem;
+  text-align: center;
+  font-size: 0.88rem;
+}
+.terms-note a { color: var(--teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.b2b .terms-note { color: rgba(255,255,255,0.7); text-align: left; }
+.b2b .terms-note a { color: var(--white); }
+
+/* The page itself must do the scrolling for the contents list to stick */
+.terms-page { overflow-x: visible; }
+
+.terms-header {
+  background: var(--navy);
+  padding: 9rem 0 3rem;
+}
+.terms-header h1 { color: var(--white); font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: 1rem; }
+.terms-sub { color: rgba(255,255,255,0.8); }
+
+.terms-switch {
+  display: inline-flex;
+  margin-top: 2rem;
+  padding: 4px;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.12);
+}
+.terms-switch a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  border-radius: 50px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--white);
+  white-space: nowrap;
+}
+.terms-switch a[aria-current] { background: var(--white); color: var(--navy); }
+
+.terms { padding: 3.5rem 0 5rem; }
+.terms-grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 4rem;
+  align-items: start;
+}
+.terms-aside { position: sticky; top: 7.5rem; }
+.terms-toc { margin-top: 1.75rem; }
+.terms-toc summary { font-weight: 700; color: var(--navy); cursor: pointer; padding: 0.5rem 0; }
+.terms-toc ol { list-style: none; max-height: calc(100vh - 17rem); overflow-y: auto; }
+.terms-toc a {
+  display: block;
+  padding: 0.3rem 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--gray-600);
+}
+.terms-toc a:hover { color: var(--teal); }
+
+.terms-body { max-width: 720px; }
+.terms-article { padding: 0; scroll-margin-top: 7rem; }
+.terms-article + .terms-article { margin-top: 2.5rem; }
+.terms-article h2 { font-size: 1.3rem; margin-bottom: 0.9rem; }
+.terms-article p { color: var(--gray-800); margin-bottom: 0.9rem; }
+.terms-article p a { color: var(--teal); font-weight: 600; }
+.terms-item { position: relative; padding-left: 1.75rem; }
+.terms-item > span { position: absolute; left: 0; }
+
+@media (max-width: 900px) {
+  .terms-header { padding: 7rem 0 2.25rem; }
+  .terms-switch a { padding: 0 0.95rem; }
+  .terms { padding: 2rem 0 3.5rem; }
+  .terms-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .terms-aside { position: static; }
+  .terms-toc { margin-top: 1rem; }
+  .terms-toc ol { max-height: none; }
+  .terms-toc a { padding: 0.65rem 0; font-size: 0.95rem; }
+}
+
+@media print {
+  .terms-page .nav, .terms-page .footer, .terms-page .whatsapp-float,
+  .terms-switch, .terms-aside { display: none; }
+  .terms-header { background: none; padding: 0; }
+  .terms-header h1, .terms-sub { color: #000; }
+  .terms-grid { display: block; }
+}
+
+/* ============================================
    FLOATING WHATSAPP
    ============================================ */
 .whatsapp-float {
